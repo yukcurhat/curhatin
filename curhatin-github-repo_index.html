@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curhatin — Bicara Tanpa Ragu, Selalu Diterima Apa Adanya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tosca: {
+              DEFAULT: '#134E4A',
+              dark: '#0E3B38',
+              soft: '#E6F2F1',
+              mid: '#1E6B66'
+            },
+            gading: '#FAF9F6',
+            biru: {
+              DEFAULT: '#2BB3E0',
+              soft: '#E3F6FC',
+              dark: '#1689B0'
+            },
+            oranye: {
+              DEFAULT: '#F26430',
+              soft: '#FDECE6',
+              dark: '#D44E1D'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Newsreader"', 'Georgia', 'serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(19, 78, 74, 0.12)',
+            card: '0 8px 24px -6px rgba(19, 78, 74, 0.08)',
+            float: '0 12px 28px -4px rgba(242, 100, 48, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #EAE7E1;
+      color: #134E4A;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .app-frame {
+      background-color: #FAF9F6;
+      min-height: 100dvh;
+      position: relative;
+      overflow-x: clip;
+    }
+    @media (min-width: 640px) {
+      .app-frame {
+        max-width: 430px;
+        min-height: min(900px, 96dvh);
+        margin: 2.5vh auto;
+        border-radius: 36px;
+        box-shadow: 0 25px 60px -15px rgba(19, 78, 74, 0.25);
+        border: 8px solid #134E4A;
+      }
+    }
+    .page-enter {
+      animation: fadeSlideIn 0.26s ease-out both;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" class="app-frame flex flex-col">
+    <!-- Top Header (Hidden on Auth Page) -->
+    <header id="appHeader" class="hidden sticky top-0 z-30 bg-gading/95 backdrop-blur border-b border-tosca/10 px-4 py-3 flex items-center justify-between">
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group">
+        <div class="w-10 h-10 rounded-2xl bg-tosca flex items-center justify-center shadow-sm group-hover:scale-[1.03] transition">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <path d="M6 14.5C6 9.8 10.5 6 16 6C21.5 6 26 9.8 26 14.5C26 19.2 21.5 23 16 23C14.3 23 12.7 22.6 11.3 21.9L6.5 24L7.7 19.6C6.6 18.1 6 16.4 6 14.5Z" fill="#2BB3E0"/>
+            <path d="M16 18.4C16 18.4 11.5 15.5 11.5 12.6C11.5 11.1 12.7 10 14.1 10C15 10 15.7 10.5 16 11.1C16.3 10.5 17 10 17.9 10C19.3 10 20.5 11.1 20.5 12.6C20.5 15.5 16 18.4 16 18.4Z" fill="#F26430"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1">
+            <span class="font-extrabold text-[17px] tracking-tight text-tosca">Curhat</span><span class="font-extrabold text-[17px] tracking-tight text-oranye">in</span>
+          </div>
+          <p class="text-[10px] font-bold tracking-wider uppercase text-biru-dark leading-none">Ruang Aman Siswa</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span id="headerStreakBadge" class="hidden sm:inline-flex items-center gap-1 bg-oranye-soft text-oranye-dark text-xs font-bold px-2.5 py-1 rounded-full">
+          🔥 <span id="headerStreakCount">1</span>h
+        </span>
+        <button onclick="toggleDrawer(true)" aria-label="Buka Menu" class="w-10 h-10 rounded-2xl bg-tosca text-white flex items-center justify-center hover:bg-tosca-dark transition shadow-sm">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main id="mainView" class="flex-1 px-4 pt-4 pb-24"></main>
+
+    <!-- Bottom Navigation Bar (Visible when logged in) -->
+    <nav id="bottomNav" class="hidden sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-tosca/10 px-2 py-2 grid grid-cols-4 gap-1">
+      <button data-nav="home" onclick="navigateTo('home')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+        </svg>
+        <span>Beranda</span>
+      </button>
+      <button data-nav="education" onclick="navigateTo('education')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        <span>Edukasi</span>
+      </button>
+      <button data-nav="curhat" onclick="navigateTo('curhat')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+        <span>Curhat</span>
+      </button>
+      <button data-nav="profile" onclick="navigateTo('profile')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+
+    <!-- Floating Live Chat Button (Visible when logged in) -->
+    <button id="floatingChatBtn" onclick="openChatModal(true)" title="Live Chat Teman Curhat" class="hidden fixed sm:absolute bottom-20 right-4 z-30 w-14 h-14 rounded-full bg-oranye text-white shadow-float flex items-center justify-center hover:bg-oranye-dark hover:scale-105 active:scale-95 transition">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        <path d="M8 10h.01" />
+        <path d="M12 10h.01" />
+        <path d="M16 10h.01" />
+      </svg>
+      <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-biru border-2 border-white"></span>
+    </button>
+
+    <!-- Navigation Drawer -->
+    <div id="drawerBackdrop" onclick="toggleDrawer(false)" class="hidden fixed inset-0 z-40 bg-black/45 backdrop-blur-[1px]"></div>
+    <aside id="navDrawer" class="hidden fixed sm:absolute top-0 right-0 bottom-0 w-[84%] max-w-[340px] z-50 bg-gading shadow-2xl flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="bg-tosca text-white p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex w-8 h-8 rounded-xl bg-white/15 items-center justify-center font-extrabold text-biru">C</span>
+              <div>
+                <p class="font-extrabold text-base leading-tight">Curhatin</p>
+                <p class="text-[10px] tracking-wider uppercase text-biru">Ruang Aman Siswa</p>
+              </div>
+            </div>
+            <button onclick="toggleDrawer(false)" aria-label="Tutup Menu" class="w-8 h-8 rounded-lg border border-biru/70 text-biru flex items-center justify-center hover:bg-white/10">
+              ✕
+            </button>
+          </div>
+          <h2 class="font-serif text-2xl font-bold leading-snug">Mau ke mana hari ini?</h2>
+          <p class="text-xs text-white/85 mt-1">Bicara tanpa ragu, selalu diterima apa adanya.</p>
+        </div>
+
+        <div class="p-4 space-y-2">
+          <button onclick="drawerGo('home')" class="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-white hover:bg-tosca-soft border border-tosca/10 text-left transition">
+            <span class="w-10 h-10 rounded-xl bg-tosca-soft text-tosca flex items-center justify-center font-bold">🏠</span>
+            <div>
+              <p class="font-bold text-sm text-tosca">Beranda</p>
+              <p class="text-xs text-tosca/70">Mulai di ruang amanmu</p>
+            </div>
+          </button>
+
+          <button onclick="drawerGo('education')" class="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-white hover:bg-tosca-soft border border-tosca/10 text-left transition">
+            <span class="w-10 h-10 rounded-xl bg-biru-soft text-biru-dark flex items-center justify-center font-bold">📖</span>
+            <div>
+              <p class="font-bold text-sm text-tosca">Edukasi Kesehatan Mental</p>
+              <p class="text-xs text-tosca/70">Artikel stres, bullying & konseling</p>
+            </div>
+          </button>
+
+          <button onclick="drawerGo('curhat')" class="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-white hover:bg-tosca-soft border border-tosca/10 text-left transition">
+            <span class="w-10 h-10 rounded-xl bg-oranye-soft text-oranye-dark flex items-center justify-center font-bold">💬</span>
+            <div>
+              <p class="font-bold text-sm text-tosca">Ruang Curhat & Janji Konseling</p>
+              <p class="text-xs text-tosca/70">Cerita ke teman sebaya atau Guru BK</p>
+            </div>
+          </button>
+
+          <button onclick="drawerGo('profile')" class="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-tosca-soft/80 hover:bg-tosca-soft border border-tosca/15 text-left transition">
+            <span class="w-10 h-10 rounded-xl bg-tosca text-white flex items-center justify-center font-bold">👤</span>
+            <div>
+              <p class="font-bold text-sm text-tosca">Profil, Pencapaian & Kode</p>
+              <p class="text-xs text-tosca/75">Statistik, lencana & cek kode curhat</p>
+            </div>
+          </button>
+
+          <button onclick="toggleDrawer(false); openChatModal(true);" class="w-full flex items-center gap-3.5 p-3 rounded-2xl bg-oranye-soft/70 hover:bg-oranye-soft border border-oranye/20 text-left transition">
+            <span class="w-10 h-10 rounded-xl bg-oranye text-white flex items-center justify-center font-bold">✨</span>
+            <div>
+              <p class="font-bold text-sm text-oranye-dark">Live Chat Teman Curhat</p>
+              <p class="text-xs text-tosca/75">Ngobrol empatik secara langsung</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-tosca/10 bg-white/70">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-tosca/60 font-bold">Akun Aktif</p>
+            <p id="drawerUsername" class="font-bold text-sm text-tosca">-</p>
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-biru-soft text-biru-dark">Siswa SMA</span>
+        </div>
+        <button onclick="handleLogout()" class="w-full py-2.5 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-sm border border-red-200 transition flex items-center justify-center gap-2">
+          <span>Keluar / Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Article Reader Modal -->
+    <div id="articleModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-gading w-full max-w-[430px] max-h-[92dvh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl page-enter">
+        <div class="sticky top-0 z-10 bg-tosca text-white px-4 py-3 flex items-center justify-between">
+          <span id="modalArticleCategory" class="text-xs font-bold uppercase tracking-wider text-biru">Edukasi</span>
+          <button onclick="closeArticleModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm font-bold">
+            ✕
+          </button>
+        </div>
+        <div class="overflow-y-auto p-4 space-y-4">
+          <div id="modalArticleIllu" class="rounded-2xl overflow-hidden shadow-card"></div>
+          <div>
+            <div class="flex items-center gap-2 text-xs text-tosca/70 font-semibold mb-1.5">
+              <span id="modalArticleReadTime">4 menit baca</span>
+              <span>•</span>
+              <span class="text-biru-dark font-bold">Lencana Duta Anti-Bullying Terbuka</span>
+            </div>
+            <h2 id="modalArticleTitle" class="font-serif text-2xl font-bold text-tosca leading-snug"></h2>
+          </div>
+          <div id="modalArticleBody" class="space-y-3 text-sm leading-relaxed text-tosca/90"></div>
+          <div class="bg-biru-soft border border-biru/30 rounded-2xl p-4">
+            <p class="font-bold text-xs uppercase tracking-wider text-biru-dark mb-2">Poin Praktis Hari Ini</p>
+            <ul id="modalArticleTips" class="space-y-1.5 text-xs text-tosca font-medium list-disc pl-4"></ul>
+          </div>
+          <button onclick="closeArticleModal()" class="w-full py-3 rounded-2xl bg-tosca hover:bg-tosca-dark text-white font-bold text-sm transition">
+            Selesai Membaca & Kembali
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Chat Teman Curhat Modal -->
+    <div id="chatModal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-gading w-full max-w-[430px] h-[84dvh] sm:h-[680px] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl page-enter">
+        <div class="bg-tosca text-white px-4 py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-biru text-tosca font-extrabold flex items-center justify-center text-sm">
+              TC
+            </div>
+            <div>
+              <p class="font-bold text-sm leading-tight">Teman Curhat (Sebaya)</p>
+              <p class="text-[11px] text-biru flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-300 inline-block"></span>
+                Siap mendengarkan tanpa menghakimi
+              </p>
+            </div>
+          </div>
+          <button onclick="openChatModal(false)" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm font-bold">
+            ✕
+          </button>
+        </div>
+
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gading"></div>
+
+        <div class="px-4 pt-2 pb-1 flex gap-1.5 overflow-x-auto no-scrollbar bg-white border-t border-tosca/10">
+          <button onclick="sendQuickPrompt('Aku lagi stres banget sama tugas sekolah')" class="shrink-0 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-tosca-soft text-tosca hover:bg-biru-soft transition">
+            Stres tugas sekolah
+          </button>
+          <button onclick="sendQuickPrompt('Aku ngerasa nggak enak sama perlakuan teman di kelas')" class="shrink-0 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-oranye-soft text-oranye-dark hover:bg-oranye/20 transition">
+            Kurang nyaman di kelas
+          </button>
+          <button onclick="sendQuickPrompt('Gimana caranya biar lebih tenang sebelum ujian?')" class="shrink-0 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-biru-soft text-biru-dark hover:bg-biru/20 transition">
+            Tips tenang ujian
+          </button>
+        </div>
+
+        <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white flex items-center gap-2">
+          <input id="chatInput" type="text" placeholder="Ketik isi hatimu di sini..." class="flex-1 px-3.5 py-2.5 rounded-2xl bg-gading border border-tosca/20 text-sm text-tosca focus:outline-none focus:border-biru" />
+          <button type="submit" class="px-4 py-2.5 rounded-2xl bg-oranye hover:bg-oranye-dark text-white font-bold text-sm transition">
+            Kirim
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastBanner" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] bg-tosca text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-biru/40">
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. CUSTOM SVG ILLUSTRATIONS (CASUAL HAIR,
+    //    WHITE-GREY / PLAID VEST UNIFORM, NO HIJAB)
+    // ==========================================
+    function illuEmbraceHero() {
+      return `
+      <svg viewBox="0 0 400 230" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bgHeroGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E3F6FC"/>
+            <stop offset="60%" stop-color="#FAF9F6"/>
+            <stop offset="100%" stop-color="#FDECE6"/>
+          </linearGradient>
+          <pattern id="plaidVest" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect width="12" height="12" fill="#234E70"/>
+            <path d="M0 6 H12 M6 0 V12" stroke="#6FA8C8" stroke-width="1.3" opacity="0.65"/>
+            <rect x="0" y="0" width="6" height="6" fill="#3A6F94" opacity="0.35"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="230" rx="22" fill="url(#bgHeroGrad)"/>
+        <circle cx="330" cy="48" r="38" fill="#2BB3E0" opacity="0.18"/>
+        <circle cx="68" cy="185" r="46" fill="#F26430" opacity="0.14"/>
+        <ellipse cx="200" cy="204" rx="135" ry="13" fill="#134E4A" opacity="0.09"/>
+
+        <!-- Left Student: Casual short-medium hair, no hijab, white shirt & grey pants -->
+        <g id="studentLeft">
+          <!-- Back arm hugging -->
+          <path d="M188 122 Q222 118 238 134" stroke="#F1C29B" stroke-width="13" stroke-linecap="round" fill="none"/>
+          <!-- Torso white shirt -->
+          <path d="M132 198 L142 124 Q165 114 188 124 L196 198 Z" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+          <!-- Collar & tie -->
+          <path d="M156 124 L165 138 L174 124" fill="none" stroke="#134E4A" stroke-width="1.8"/>
+          <path d="M165 138 L163 162 L165 168 L167 162 Z" fill="#1E3A5F"/>
+          <!-- Front hugging arm -->
+          <path d="M148 136 Q182 152 214 144" stroke="#F1C29B" stroke-width="13" stroke-linecap="round" fill="none"/>
+          <!-- Head -->
+          <circle cx="166" cy="92" r="24" fill="#F1C29B" stroke="#134E4A" stroke-width="2"/>
+          <!-- Casual layered hair (no hijab) -->
+          <path d="M141 92 C139 66, 158 56, 177 61 C188 64, 193 75, 190 87 C183 77, 166 74, 151 81 C146 84, 144 88, 141 92 Z" fill="#272320"/>
+          <path d="M142 90 C138 100, 140 110, 145 115 C146 106, 146 98, 148 92 Z" fill="#272320"/>
+          <!-- Warm closed-eye smile -->
+          <path d="M168 91 Q172 88 176 91" stroke="#134E4A" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M180 91 Q184 88 187 91" stroke="#134E4A" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M172 101 Q178 107 185 101" stroke="#B85D43" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <circle cx="170" cy="98" r="3.5" fill="#F26430" opacity="0.25"/>
+        </g>
+
+        <!-- Right Student: Casual shoulder-length hair, no hijab, plaid blue-grey vest over white shirt -->
+        <g id="studentRight">
+          <!-- Back hair -->
+          <path d="M214 82 C210 104, 214 124, 224 134 L254 130 C252 106, 250 84, 240 72 Z" fill="#2B211B"/>
+          <!-- Torso white shirt -->
+          <path d="M204 198 L210 125 Q232 115 256 125 L264 198 Z" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+          <!-- Blue-grey plaid vest -->
+          <path d="M212 125 L224 122 L233 148 L242 122 L255 125 L259 198 L208 198 Z" fill="url(#plaidVest)" stroke="#134E4A" stroke-width="1.8"/>
+          <!-- Hugging arm -->
+          <path d="M244 132 Q216 144 188 139" stroke="#E5B088" stroke-width="13" stroke-linecap="round" fill="none"/>
+          <!-- Head -->
+          <circle cx="233" cy="91" r="23.5" fill="#E5B088" stroke="#134E4A" stroke-width="2"/>
+          <!-- Casual bangs & side hair (no hijab) -->
+          <path d="M209 91 C209 65, 228 56, 246 62 C255 65, 259 75, 257 88 C248 76, 229 74, 215 83 Z" fill="#2B211B"/>
+          <path d="M253 84 C258 96, 257 110, 251 120 C248 109, 248 96, 248 86 Z" fill="#2B211B"/>
+          <!-- Supportive warm smile -->
+          <path d="M213 90 Q217 87 221 90" stroke="#134E4A" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M225 90 Q229 87 233 90" stroke="#134E4A" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M216 100 Q222 106 229 100" stroke="#A65038" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- Floating warm heart & spark -->
+        <path d="M200 54 C200 54 189 47 189 40.5 C189 37.2 191.6 34.8 194.8 34.8 C197.1 34.8 199 36 200 37.6 C201 36 202.9 34.8 205.2 34.8 C208.4 34.8 211 37.2 211 40.5 C211 47 200 54 200 54 Z" fill="#F26430"/>
+        <path d="M286 78 L288.5 84.5 L295 87 L288.5 89.5 L286 96 L283.5 89.5 L277 87 L283.5 84.5 Z" fill="#2BB3E0"/>
+      </svg>`;
+    }
+
+    function illuCounselingChat() {
+      return `
+      <svg viewBox="0 0 400 190" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="plaid2" width="10" height="10" patternUnits="userSpaceOnUse">
+            <rect width="10" height="10" fill="#234E70"/>
+            <path d="M0 5 H10 M5 0 V10" stroke="#75B0D1" stroke-width="1.2" opacity="0.6"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="190" rx="18" fill="#E6F2F1"/>
+        <rect x="24" y="28" width="135" height="92" rx="14" fill="#FFFFFF" stroke="#134E4A" stroke-width="1.5" opacity="0.8"/>
+        <line x1="40" y1="52" x2="125" y2="52" stroke="#2BB3E0" stroke-width="5" stroke-linecap="round"/>
+        <line x1="40" y1="68" x2="140" y2="68" stroke="#134E4A" stroke-width="4" stroke-linecap="round" opacity="0.25"/>
+        <line x1="40" y1="82" x2="110" y2="82" stroke="#134E4A" stroke-width="4" stroke-linecap="round" opacity="0.25"/>
+        <rect x="245" y="34" width="130" height="82" rx="14" fill="#FFFFFF" stroke="#134E4A" stroke-width="1.5" opacity="0.8"/>
+        <circle cx="272" cy="64" r="12" fill="#FDECE6"/>
+        <path d="M272 70 C272 70 267 66.5 267 63.5 C267 61.8 268.3 60.5 269.8 60.5 C271 60.5 271.7 61.1 272 61.9 C272.3 61.1 273 60.5 274.2 60.5 C275.7 60.5 277 61.8 277 63.5 C277 66.5 272 70 272 70 Z" fill="#F26430"/>
+        <line x1="292" y1="58" x2="355" y2="58" stroke="#134E4A" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+        <line x1="292" y1="72" x2="340" y2="72" stroke="#F26430" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+        <!-- Student talking calmly on sofa -->
+        <rect x="135" y="136" width="130" height="22" rx="10" fill="#134E4A"/>
+        <path d="M150 172 L156 122 Q175 114 194 122 L200 172 Z" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+        <path d="M156 123 L165 121 L175 142 L185 121 L194 123 L197 172 L153 172 Z" fill="url(#plaid2)" stroke="#134E4A" stroke-width="1.6"/>
+        <circle cx="175" cy="90" r="21" fill="#F1C29B" stroke="#134E4A" stroke-width="2"/>
+        <path d="M154 90 C154 66, 172 58, 190 63 C196 66, 198 75, 196 85 C185 75, 168 74, 157 82 Z" fill="#272320"/>
+        <path d="M168 99 Q175 104 182 99" stroke="#A65038" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+        <!-- Peer counselor / Guru BK listening warmly -->
+        <path d="M210 172 L215 124 Q234 116 252 124 L257 172 Z" fill="#6E7781" stroke="#134E4A" stroke-width="2"/>
+        <path d="M215 124 L233 152 L251 124 Z" fill="#FFFFFF" stroke="#134E4A" stroke-width="1.8"/>
+        <circle cx="233" cy="90" r="21" fill="#E5B088" stroke="#134E4A" stroke-width="2"/>
+        <path d="M212 88 C212 65, 232 57, 250 64 C256 68, 257 78, 253 86 C243 76, 226 75, 215 83 Z" fill="#1F1C1A"/>
+        <circle cx="226" cy="89" r="2" fill="#134E4A"/>
+        <circle cx="238" cy="89" r="2" fill="#134E4A"/>
+        <path d="M227 99 Q232 104 238 99" stroke="#A65038" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </svg>`;
+    }
+
+    function illuArticleStress() {
+      return `
+      <svg viewBox="0 0 400 190" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="190" rx="18" fill="#E3F6FC"/>
+        <rect x="28" y="138" width="344" height="14" rx="7" fill="#134E4A" opacity="0.85"/>
+        <!-- Stack of books -->
+        <rect x="52" y="114" width="68" height="24" rx="5" fill="#2BB3E0" stroke="#134E4A" stroke-width="1.6"/>
+        <rect x="58" y="94" width="58" height="20" rx="5" fill="#F26430" stroke="#134E4A" stroke-width="1.6"/>
+        <rect x="64" y="76" width="48" height="18" rx="5" fill="#FFFFFF" stroke="#134E4A" stroke-width="1.6"/>
+        <!-- Calm student taking a breath -->
+        <path d="M170 138 L176 92 Q196 84 216 92 L222 138 Z" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+        <path d="M186 92 L196 115 L206 92 Z" fill="#6E7781" stroke="#134E4A" stroke-width="1.6"/>
+        <circle cx="196" cy="62" r="20" fill="#F1C29B" stroke="#134E4A" stroke-width="2"/>
+        <path d="M176 62 C176 40, 194 33, 212 38 C217 42, 218 52, 215 60 C205 51, 189 50, 178 58 Z" fill="#272320"/>
+        <path d="M189 59 Q193 57 196 59" stroke="#134E4A" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M201 59 Q205 57 208 59" stroke="#134E4A" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M193 69 Q198 74 204 69" stroke="#A65038" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Peaceful cloud & mug -->
+        <path d="M268 78 H332 C341 78 347 71 347 63 C347 55 341 49 333 49 C330 37 319 30 306 30 C291 30 279 41 278 55 C270 56 264 62 264 70 C264 74 266 77 268 78 Z" fill="#FFFFFF" stroke="#2BB3E0" stroke-width="2"/>
+        <text x="306" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#134E4A">Tarik Napas</text>
+        <rect x="275" y="114" width="28" height="24" rx="5" fill="#F26430" stroke="#134E4A" stroke-width="1.6"/>
+        <path d="M303 119 H310 C313 119 315 121 315 124 V128 C315 131 313 133 310 133 H303" fill="none" stroke="#134E4A" stroke-width="1.8"/>
+      </svg>`;
+    }
+
+    function illuArticleBullying() {
+      return `
+      <svg viewBox="0 0 400 190" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="plaid3" width="10" height="10" patternUnits="userSpaceOnUse">
+            <rect width="10" height="10" fill="#234E70"/>
+            <path d="M0 5 H10 M5 0 V10" stroke="#75B0D1" stroke-width="1.2" opacity="0.6"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="190" rx="18" fill="#FDECE6"/>
+        <circle cx="200" cy="95" r="72" fill="#FFFFFF" opacity="0.7"/>
+        <!-- Shield badge -->
+        <path d="M200 28 L244 46 V88 C244 122 222 146 200 158 C178 146 156 122 156 88 V46 Z" fill="#134E4A" stroke="#2BB3E0" stroke-width="3"/>
+        <path d="M200 42 L232 55 V87 C232 113 215 132 200 142 C185 132 168 113 168 87 V55 Z" fill="#E6F2F1"/>
+        <!-- Student standing tall inside shield -->
+        <path d="M180 128 L184 92 Q200 86 216 92 L220 128 Z" fill="#FFFFFF" stroke="#134E4A" stroke-width="1.8"/>
+        <path d="M184 92 L192 90 L200 108 L208 90 L216 92 L218 128 L182 128 Z" fill="url(#plaid3)" stroke="#134E4A" stroke-width="1.5"/>
+        <circle cx="200" cy="67" r="17" fill="#F1C29B" stroke="#134E4A" stroke-width="1.8"/>
+        <path d="M183 66 C183 48, 198 42, 213 46 C217 50, 218 58, 216 65 C207 57, 193 56, 184 63 Z" fill="#272320"/>
+        <circle cx="195" cy="66" r="1.8" fill="#134E4A"/>
+        <circle cx="205" cy="66" r="1.8" fill="#134E4A"/>
+        <path d="M195 74 Q200 79 205 74" stroke="#A65038" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Friendly peers flanking -->
+        <circle cx="96" cy="92" r="18" fill="#E5B088" stroke="#134E4A" stroke-width="1.8"/>
+        <path d="M78 90 C78 70, 96 64, 112 70 C115 76, 114 84, 110 89 C100 81, 87 81, 79 87 Z" fill="#2B211B"/>
+        <path d="M74 152 L80 114 Q96 108 112 114 L118 152 Z" fill="#6E7781" stroke="#134E4A" stroke-width="1.8"/>
+        <circle cx="304" cy="92" r="18" fill="#F1C29B" stroke="#134E4A" stroke-width="1.8"/>
+        <path d="M286 90 C286 70, 304 64, 320 70 C323 76, 322 84, 318 89 C308 81, 295 81, 287 87 Z" fill="#1F1C1A"/>
+        <path d="M282 152 L288 114 Q304 108 320 114 L326 152 Z" fill="#FFFFFF" stroke="#134E4A" stroke-width="1.8"/>
+      </svg>`;
+    }
+
+    function illuArticlePeerBK() {
+      return `
+      <svg viewBox="0 0 400 190" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="190" rx="18" fill="#E6F2F1"/>
+        <!-- Speech bubbles connecting peer & Guru BK -->
+        <rect x="40" y="32" width="142" height="42" rx="14" fill="#2BB3E0"/>
+        <text x="111" y="57" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Teman Sebaya</text>
+        <rect x="218" y="32" width="142" height="42" rx="14" fill="#134E4A"/>
+        <text x="289" y="57" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Guru BK Sekolah</text>
+        <path d="M186 53 H214" stroke="#F26430" stroke-width="3" stroke-dasharray="4 4"/>
+        <!-- Two supportive figures -->
+        <circle cx="135" cy="116" r="19" fill="#F1C29B" stroke="#134E4A" stroke-width="2"/>
+        <path d="M116 114 C116 93, 135 87, 152 93 C156 99, 155 107, 151 113 C141 104, 127 104, 117 111 Z" fill="#272320"/>
+        <path d="M112 168 L118 138 Q135 132 152 138 L158 168 Z" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+        <circle cx="265" cy="116" r="19" fill="#E5B088" stroke="#134E4A" stroke-width="2"/>
+        <path d="M246 114 C246 93, 265 87, 282 93 C286 99, 285 107, 281 113 C271 104, 257 104, 247 111 Z" fill="#2B211B"/>
+        <path d="M242 168 L248 138 Q265 132 282 138 L288 168 Z" fill="#6E7781" stroke="#134E4A" stroke-width="2"/>
+        <circle cx="200" cy="132" r="18" fill="#FDECE6" stroke="#F26430" stroke-width="2"/>
+        <path d="M200 140 C200 140 192 135 192 130.5 C192 128 194 126.2 196.2 126.2 C197.8 126.2 199.2 127 200 128.2 C200.8 127 202.2 126.2 203.8 126.2 C206 126.2 208 128 208 130.5 C208 135 200 140 200 140 Z" fill="#F26430"/>
+      </svg>`;
+    }
+
+    function illuProfileMascot() {
+      return `
+      <svg viewBox="0 0 400 175" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="plaid4" width="10" height="10" patternUnits="userSpaceOnUse">
+            <rect width="10" height="10" fill="#234E70"/>
+            <path d="M0 5 H10 M5 0 V10" stroke="#75B0D1" stroke-width="1.2" opacity="0.6"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="175" rx="18" fill="#FAF9F6"/>
+        <circle cx="200" cy="88" r="64" fill="#E3F6FC"/>
+        <!-- Confident smiling student holding notebook -->
+        <path d="M168 175 L174 114 Q200 105 226 114 L232 175 Z" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+        <path d="M174 115 L185 112 L200 138 L215 112 L226 115 L229 175 L171 175 Z" fill="url(#plaid4)" stroke="#134E4A" stroke-width="1.6"/>
+        <circle cx="200" cy="76" r="23" fill="#F1C29B" stroke="#134E4A" stroke-width="2"/>
+        <path d="M176 75 C176 50, 198 42, 218 48 C224 53, 225 64, 222 74 C210 62, 190 61, 178 70 Z" fill="#272320"/>
+        <path d="M188 73 Q192 70 196 73" stroke="#134E4A" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M204 73 Q208 70 212 73" stroke="#134E4A" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M193 84 Q200 91 207 84" stroke="#A65038" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <!-- Notebook held warmly -->
+        <rect x="176" y="126" width="48" height="34" rx="6" fill="#2BB3E0" stroke="#134E4A" stroke-width="1.8"/>
+        <line x1="200" y1="126" x2="200" y2="160" stroke="#134E4A" stroke-width="1.5"/>
+        <path d="M176 134 Q190 144 200 142" stroke="#F1C29B" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <path d="M224 134 Q210 144 200 142" stroke="#F1C29B" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <!-- Stars & badges -->
+        <path d="M98 54 L101 62 L109 65 L101 68 L98 76 L95 68 L87 65 L95 62 Z" fill="#F26430"/>
+        <path d="M304 48 L307 56 L315 59 L307 62 L304 70 L301 62 L293 59 L301 56 Z" fill="#2BB3E0"/>
+        <circle cx="314" cy="118" r="10" fill="#FDECE6" stroke="#F26430" stroke-width="1.5"/>
+      </svg>`;
+    }
+
+    // ==========================================
+    // 2. DATA & STATE MANAGEMENT (LOCALSTORAGE)
+    // ==========================================
+    const STORAGE_KEY = 'curhatin_app_v1';
+
+    const DAILY_QUOTES = [
+      {
+        quote: 'Kamu nggak harus selalu terlihat kuat setiap hari. Mengakui lelah adalah langkah pertama untuk pulih.',
+        author: 'Ruang Aman Curhatin • Hari ke-1'
+      },
+      {
+        quote: 'Satu langkah kecil hari ini—seperti tarik napas dalam atau bercerita ke orang terpercaya—sudah sangat berarti.',
+        author: 'Sobat Sebaya • Hari ke-2'
+      },
+      {
+        quote: 'Nilai dirimu tidak ditentukan oleh satu ulangan atau komentar buruk seseorang. Kamu berharga apa adanya.',
+        author: 'Tim Konseling & BK • Hari ke-3'
+      },
+      {
+        quote: 'Berani meminta bantuan bukan tanda lemah; itu tanda kamu peduli pada kesehatan pikiran dan hatimu sendiri.',
+        author: 'Komunitas Curhatin • Hari ke-4'
+      }
+    ];
+
+    const ARTICLES = [
+      {
+        id: 'stres-akademik',
+        category: 'Stres & Akademik',
+        readTime: '4 menit baca',
+        title: 'Cara Mengatasi Stres Belajar & Tekanan Akademik',
+        summary: 'Tugas menumpuk, target nilai, dan ekspektasi sekitar bikin kepala penuh? Kenali tanda stres belajar dan cara menatanya pelan-pelan.',
+        illu: illuArticleStress,
+        paragraphs: [
+          'Di jenjang SMA, tekanan tugas, ulangan, ekstrakurikuler, hingga rencana masa depan sering datang bersamaan. Wajar kalau kamu merasa kewalahan atau kehabisan energi.',
+          'Stres akademik tidak selalu terlihat seperti panik besar. Sering kali gejalanya muncul sebagai susah tidur, sulit fokus membaca satu paragraf, mudah tersinggung, atau menunda tugas karena merasa terlalu berat.',
+          'Alih-alih memaksa diri maraton semalaman tanpa jeda, pecah tugas besar menjadi langkah kecil 25 menit lalu beri jeda istirahat singkat agar otak bisa memproses informasi dengan sehat.'
+        ],
+        tips: [
+          'Tulis 3 prioritas utama hari ini saja agar tidak kewalahan.',
+          'Gunakan teknik napas 4-4-4 saat pikiran mulai terasa sempit.',
+          'Ceritakan beban akademik ke teman dekat atau Guru BK sebelum menumpuk.'
+        ]
+      },
+      {
+        id: 'dampak-bullying',
+        category: 'Anti-Bullying',
+        readTime: '5 menit baca',
+        title: 'Dampak dan Cara Menghadapi Bullying di Sekolah',
+        summary: 'Ejekan berulang, pengucilan, atau sindiran di grup chat bukan hal sepele. Pelajari dampaknya dan langkah aman menghadapinya.',
+        illu: illuArticleBullying,
+        paragraphs: [
+          'Perundungan (bullying) bisa berbentuk verbal seperti julukan dan ejekan, relasional seperti sengaja dikucilkan, maupun digital lewat pesan dan media sosial. Dampaknya bisa memengaruhi rasa percaya diri, semangat sekolah, dan ketenangan emosi.',
+          'Jika kamu mengalaminya, ingat bahwa perlakuan buruk orang lain bukan salahmu. Kamu berhak merasa aman dan dihormati di lingkungan sekolah.',
+          'Simpan bukti pesan atau kejadian penting bila aman dilakukan, hindari membalas dengan emosi yang membahayakan dirimu, dan libatkan pihak pendamping seperti Guru BK atau orang dewasa tepercaya.'
+        ],
+        tips: [
+          'Catat waktu, tempat, atau tangkapan layar kejadian secara aman.',
+          'Gunakan Mode Anonim di Curhatin jika masih ragu menyebut identitas.',
+          'Dampingi teman yang terlihat dikucilkan agar ia tahu tidak sendirian.'
+        ]
+      },
+      {
+        id: 'konseling-sebaya-bk',
+        category: 'Dukungan Sekolah',
+        readTime: '4 menit baca',
+        title: 'Pentingnya Konseling Teman Sebaya & Peran Guru BK',
+        summary: 'Kapan enaknya cerita ke teman sebaya, dan kapan lebih tepat didampingi Guru BK? Keduanya saling melengkapi.',
+        illu: illuArticlePeerBK,
+        paragraphs: [
+          'Berbagi cerita dengan konselor teman sebaya membantu kamu merasa didengarkan oleh seseorang yang memahami dinamika kehidupan remaja dan bangku SMA.',
+          'Sementara itu, Guru Bimbingan Konseling (BK) memiliki pendekatan profesional dan ruang mediasi atau pendampingan lanjutan ketika masalah menyangkut konflik kelas, tekanan berat, atau kebutuhan solusi terarah.',
+          'Memanfaatkan keduanya membuat siswa tidak perlu memendam masalah sendirian sampai meledak.'
+        ],
+        tips: [
+          'Pilih Teman Sebaya untuk berbagi cerita ringan dan saling menguatkan.',
+          'Pilih Guru BK untuk pendampingan mendalam atau masalah di sekolah.',
+          'Catat Kode Curhatmu agar bisa memantau tindak lanjut dengan mudah.'
+        ]
+      }
+    ];
+
+    const DEFAULT_CURHATS = [
+      {
+        code: 'CURHAT-1001',
+        sender: 'Anonim',
+        isAnonymous: true,
+        jenjang: 'X',
+        rombel: 'X6',
+        target: 'Guru BK',
+        message: 'Belakangan ini aku ngerasa cemas tiap kali ada presentasi di depan kelas dan sering kepikiran komentar teman. Aku pengen belajar ngelola rasa grogi ini.',
+        createdAt: '2 Des 2026 • 14.20 WIB',
+        status: 'Sudah Ditanggapi',
+        reply: 'Terima kasih sudah berani bercerita lewat Curhatin. Grogi saat tampil di depan umum itu sangat manusiawi. Silakan jadwalkan sesi santai di ruang BK atau mulai latihan presentasi bertahap di kelompok kecil dulu ya—kamu pasti bisa!'
+      },
+      {
+        code: 'CURHAT-1002',
+        sender: 'Raka Pratama',
+        isAnonymous: false,
+        jenjang: 'XI',
+        rombel: 'XI3',
+        target: 'Teman Sebaya',
+        message: 'Minggu ini jadwal latihan dan tugas lumayan padat, jadi agak capek dan kurang tidur. Butuh teman ngobrol santai aja biar nggak kepikiran terus.',
+        createdAt: '3 Des 2026 • 07.10 WIB',
+        status: 'Diteruskan ke Konselor Sebaya',
+        reply: 'Semangat ya Raka! Wajar banget kalau badan dan pikiran ikut capek saat jadwal padat. Coba atur waktu tidur malam ini dan tarik napas sejenak sebelum mulai aktivitas.'
+      }
+    ];
+
+    function createDefaultState() {
+      return {
+        currentUser: null, // { username, password }
+        accounts: [],
+        currentPage: 'auth',
+        authMode: 'register', // 'register' | 'login'
+        quoteIndex: 0,
+        stats: {
+          curhatCount: 0,
+          chatCount: 0,
+          streakDays: 1,
+          articlesRead: []
+        },
+        curhats: [...DEFAULT_CURHATS],
+        chatHistory: [
+          {
+            sender: 'bot',
+            text: 'Halo! Aku Teman Curhat di Curhatin. Di sini kamu bisa cerita apa aja—stres belajar, suasana kelas, atau hal pribadi—tanpa takut dihakimi. Gimana kabarmu hari ini?'
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...createDefaultState(),
+          ...parsed,
+          stats: { ...createDefaultState().stats, ...(parsed.stats || {}) },
+          curhats: Array.isArray(parsed.curhats) && parsed.curhats.length ? parsed.curhats : [...DEFAULT_CURHATS],
+          chatHistory: Array.isArray(parsed.chatHistory) && parsed.chatHistory.length ? parsed.chatHistory : createDefaultState().chatHistory
+        };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2600);
+    }
+
+    // ==========================================
+    // 3. NAVIGATION & CHROME SYNC
+    // ==========================================
+    function navigateTo(page) {
+      if (!state.currentUser && page !== 'auth') {
+        state.currentPage = 'auth';
+        saveState();
+        render();
+        return;
+      }
+      state.currentPage = page;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDrawer(open) {
+      const backdrop = document.getElementById('drawerBackdrop');
+      const drawer = document.getElementById('navDrawer');
+      if (open) {
+        document.getElementById('drawerUsername').textContent = state.currentUser ? state.currentUser.username : '-';
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('hidden');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function drawerGo(page) {
+      toggleDrawer(false);
+      navigateTo(page);
+    }
+
+    function syncChrome() {
+      const header = document.getElementById('appHeader');
+      const bottomNav = document.getElementById('bottomNav');
+      const floatBtn = document.getElementById('floatingChatBtn');
+      const streakBadge = document.getElementById('headerStreakBadge');
+      const streakCount = document.getElementById('headerStreakCount');
+
+      if (!state.currentUser || state.currentPage === 'auth') {
+        header.classList.add('hidden');
+        bottomNav.classList.add('hidden');
+        floatBtn.classList.add('hidden');
+        return;
+      }
+
+      header.classList.remove('hidden');
+      bottomNav.classList.remove('hidden');
+      floatBtn.classList.remove('hidden');
+      streakBadge.classList.remove('hidden');
+      streakCount.textContent = state.stats.streakDays;
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const isActive = btn.dataset.nav === state.currentPage;
+        btn.className = isActive
+          ? 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-extrabold transition bg-tosca-soft text-tosca'
+          : 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-bold transition text-tosca/60 hover:text-tosca';
+      });
+    }
+
+    // ==========================================
+    // 4. PAGE 1: AUTHENTICATION (REGISTER & LOGIN)
+    // ==========================================
+    function renderAuthPage() {
+      const isRegister = state.authMode === 'register';
+      return `
+      <section class="page-enter space-y-5 py-2">
+        <div class="bg-tosca text-white rounded-3xl p-5 shadow-soft relative overflow-hidden">
+          <div class="relative z-10 flex items-center gap-3 mb-3">
+            <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow">
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+                <path d="M6 14.5C6 9.8 10.5 6 16 6C21.5 6 26 9.8 26 14.5C26 19.2 21.5 23 16 23C14.3 23 12.7 22.6 11.3 21.9L6.5 24L7.7 19.6C6.6 18.1 6 16.4 6 14.5Z" fill="#2BB3E0"/>
+                <path d="M16 18.4C16 18.4 11.5 15.5 11.5 12.6C11.5 11.1 12.7 10 14.1 10C15 10 15.7 10.5 16 11.1C16.3 10.5 17 10 17.9 10C19.3 10 20.5 11.1 20.5 12.6C20.5 15.5 16 18.4 16 18.4Z" fill="#F26430"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-2xl font-extrabold tracking-tight">Curhat<span class="text-oranye">in</span></h1>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-biru">Ruang Aman Siswa SMA</p>
+            </div>
+          </div>
+          <p class="font-serif text-lg font-semibold text-white leading-snug">
+            “Bicara Tanpa Ragu, Selalu Diterima Apa Adanya”
+          </p>
+          <p class="text-xs text-white/80 mt-1.5 leading-relaxed">
+            Platform kampanye & ruang aman digital untuk bercerita tentang stres belajar, perundungan, atau masalah pribadi bersama teman sebaya dan Guru BK.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 shadow-card border border-tosca/10">
+          <div class="grid grid-cols-2 gap-1.5 bg-gading p-1 rounded-2xl mb-5 border border-tosca/10">
+            <button type="button" onclick="setAuthMode('register')" class="py-2.5 rounded-xl text-xs font-extrabold transition ${isRegister ? 'bg-tosca text-white shadow-sm' : 'text-tosca/70 hover:text-tosca'}">
+              Buat Akun Baru
+            </button>
+            <button type="button" onclick="setAuthMode('login')" class="py-2.5 rounded-xl text-xs font-extrabold transition ${!isRegister ? 'bg-tosca text-white shadow-sm' : 'text-tosca/70 hover:text-tosca'}">
+              Masuk (Login)
+            </button>
+          </div>
+
+          <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-tosca mb-1.5">Username</label>
+              <input id="authUsername" type="text" required placeholder="contoh: binsar_x6" class="w-full px-4 py-3 rounded-2xl bg-gading border border-tosca/20 text-sm text-tosca font-medium focus:outline-none focus:border-biru" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-tosca mb-1.5">Password</label>
+              <input id="authPassword" type="password" required placeholder="Minimal 4 karakter" class="w-full px-4 py-3 rounded-2xl bg-gading border border-tosca/20 text-sm text-tosca font-medium focus:outline-none focus:border-biru" />
+            </div>
+
+            <p id="authError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 px-3 py-2 rounded-xl"></p>
+
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-oranye hover:bg-oranye-dark text-white font-extrabold text-sm shadow-float transition">
+              ${isRegister ? 'Daftar & Masuk ke Curhatin' : 'Masuk ke Ruang Aman'}
+            </button>
+          </form>
+
+          <div class="mt-4 pt-4 border-t border-tosca/10 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-tosca/70">Ingin langsung mencoba?</span>
+            <button type="button" onclick="quickDemoLogin()" class="text-xs font-bold text-biru-dark hover:underline">
+              Masuk Akun Demo
+            </button>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    function setAuthMode(mode) {
+      state.authMode = mode;
+      saveState();
+      render();
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('authUsername').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const errEl = document.getElementById('authError');
+
+      if (username.length < 2) {
+        errEl.textContent = 'Username minimal 2 karakter ya.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (password.length < 4) {
+        errEl.textContent = 'Password minimal 4 karakter agar lebih aman.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const existing = state.accounts.find((acc) => acc.username.toLowerCase() === username.toLowerCase());
+
+      if (state.authMode === 'register') {
+        if (existing) {
+          errEl.textContent = 'Username sudah terdaftar. Silakan beralih ke mode Login.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const newAcc = { username, password };
+        state.accounts.push(newAcc);
+        state.currentUser = newAcc;
+        state.currentPage = 'home';
+        saveState();
+        showToast(`Akun ${username} berhasil dibuat!`);
+        render();
+      } else {
+        if (!existing || existing.password !== password) {
+          errEl.textContent = 'Username atau password belum sesuai. Cek kembali atau buat akun baru.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        state.currentUser = existing;
+        state.currentPage = 'home';
+        saveState();
+        showToast(`Selamat datang kembali, ${existing.username}!`);
+        render();
+      }
+    }
+
+    function quickDemoLogin() {
+      const demoAcc = { username: 'sobat_sma', password: 'password123' };
+      const found = state.accounts.find((a) => a.username === demoAcc.username);
+      if (!found) state.accounts.push(demoAcc);
+      state.currentUser = demoAcc;
+      state.currentPage = 'home';
+      saveState();
+      showToast('Masuk menggunakan akun demo sobat_sma');
+      render();
+    }
+
+    function handleLogout() {
+      toggleDrawer(false);
+      state.currentUser = null;
+      state.currentPage = 'auth';
+      saveState();
+      showToast('Kamu sudah keluar dari sesi Curhatin.');
+      render();
+    }
+
+    // ==========================================
+    // 5. PAGE 2: BERANDA (HOME)
+    // ==========================================
+    function renderHomePage() {
+      const q = DAILY_QUOTES[state.quoteIndex % DAILY_QUOTES.length];
+      return `
+      <section class="page-enter space-y-5">
+        <!-- Hero Card with Warm Embrace Illustration -->
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-tosca/10">
+          <div class="relative rounded-2xl overflow-hidden bg-biru-soft">
+            ${illuEmbraceHero()}
+            <div class="mx-3 mb-3 -mt-3 relative z-10 bg-white/95 backdrop-blur rounded-2xl p-3.5 shadow-soft border border-tosca/10">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-biru-dark mb-0.5">Pesan Untukmu</p>
+              <p class="text-xs font-semibold text-tosca leading-relaxed">
+                Perasaanmu valid. Pelan-pelan saja, kamu tidak sendirian.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-3 px-1">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-biru-soft text-biru-dark mb-2">
+              🛡️ Ruang aman digital untuk siswa
+            </span>
+            <h1 class="font-serif text-[28px] leading-[1.15] font-bold text-tosca">
+              Bicara Tanpa Ragu, <span class="text-oranye">Selalu Diterima</span> Apa Adanya
+            </h1>
+            <p class="text-xs sm:text-sm text-tosca/80 mt-2 leading-relaxed">
+              Curhatin adalah tempat kamu bercerita soal stres belajar, perundungan, atau masalah pribadi—tanpa dihakimi. Didampingi konselor teman sebaya dan Guru BK yang siap mendengarkan.
+            </p>
+
+            <button onclick="navigateTo('curhat')" class="mt-4 w-full py-3.5 px-4 rounded-2xl bg-oranye hover:bg-oranye-dark text-white font-extrabold text-sm shadow-float transition flex items-center justify-center gap-2">
+              <span>Mulai Curhat Sekarang</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Motivation Card -->
+        <div class="bg-tosca text-white rounded-3xl p-4 shadow-soft">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-biru">✨ Kutipan Harian</span>
+            <button onclick="nextDailyQuote()" class="text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full transition">
+              Simulasi Hari Berikutnya ↻
+            </button>
+          </div>
+          <p class="font-serif text-base italic leading-relaxed text-white">“${q.quote}”</p>
+          <p class="text-[11px] text-white/75 mt-2 font-medium">${q.author}</p>
+        </div>
+
+        <!-- 2 Quick Action Cards -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="font-serif text-xl font-bold text-tosca">Menu Cepat</h2>
+            <span class="text-xs text-tosca/65 font-medium">Pilih yang kamu butuhkan</span>
+          </div>
+
+          <button onclick="navigateTo('education')" class="w-full bg-white hover:bg-biru-soft/40 rounded-2xl p-3.5 shadow-card border border-tosca/10 flex items-center justify-between gap-3 text-left transition">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-biru-soft text-biru-dark flex items-center justify-center text-xl font-bold shrink-0">
+                📖
+              </div>
+              <div>
+                <p class="font-bold text-sm text-tosca">Edukasi Kesehatan Mental</p>
+                <p class="text-xs text-tosca/70">Artikel stres belajar, anti-bullying & konseling</p>
+              </div>
+            </div>
+            <span class="text-tosca font-bold text-lg">→</span>
+          </button>
+
+          <button onclick="navigateTo('curhat')" class="w-full bg-white hover:bg-oranye-soft/40 rounded-2xl p-3.5 shadow-card border border-tosca/10 flex items-center justify-between gap-3 text-left transition">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-oranye-soft text-oranye-dark flex items-center justify-center text-xl font-bold shrink-0">
+                💬
+              </div>
+              <div>
+                <p class="font-bold text-sm text-tosca">Ruang Curhat & Konseling</p>
+                <p class="text-xs text-tosca/70">Kirim cerita anonim atau pilih teman sebaya & Guru BK</p>
+              </div>
+            </div>
+            <span class="text-oranye font-bold text-lg">→</span>
+          </button>
+        </div>
+
+        <!-- How Curhatin Works Card -->
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-tosca/10 space-y-3">
+          <div class="rounded-2xl overflow-hidden border border-tosca/10">
+            ${illuCounselingChat()}
+          </div>
+          <h3 class="font-serif text-xl font-bold text-tosca">Bagaimana Curhatin bekerja?</h3>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-oranye-soft text-oranye-dark font-extrabold flex items-center justify-center shrink-0">1</span>
+              <div>
+                <p class="font-bold text-tosca">Tulis ceritamu</p>
+                <p class="text-tosca/75">Gunakan nama samaran atau Mode Anonim. Kamu yang pegang kendali.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-biru-soft text-biru-dark font-extrabold flex items-center justify-center shrink-0">2</span>
+              <div>
+                <p class="font-bold text-tosca">Pilih pendamping</p>
+                <p class="text-tosca/75">Konselor teman sebaya untuk didengar, atau Guru BK untuk pendampingan lanjut.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-tosca-soft text-tosca font-extrabold flex items-center justify-center shrink-0">3</span>
+              <div>
+                <p class="font-bold text-tosca">Simpan & cek Kode Curhat</p>
+                <p class="text-tosca/75">Pantau balasan dan status ceritamu kapan saja lewat Kode Curhat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    function nextDailyQuote() {
+      state.quoteIndex = (state.quoteIndex + 1) % DAILY_QUOTES.length;
+      state.stats.streakDays += 1;
+      saveState();
+      showToast('Kutipan harian diperbarui & streak bertambah +1 hari!');
+      render();
+    }
+
+    // ==========================================
+    // 6. PAGE 3: EDUKASI KESEHATAN MENTAL
+    // ==========================================
+    function renderEducationPage() {
+      return `
+      <section class="page-enter space-y-4">
+        <div class="bg-tosca text-white rounded-3xl p-5 shadow-soft">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-biru mb-1">Edukasi Kesehatan Mental</p>
+          <h1 class="font-serif text-2xl font-bold leading-snug">Kenali dirimu, rawat pikiranmu</h1>
+          <p class="text-xs text-white/80 mt-1 leading-relaxed">
+            Bacaan singkat yang ramah siswa—tentang stres belajar, perundungan, dan pentingnya punya teman bicara.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          ${ARTICLES.map((art) => {
+            const isRead = state.stats.articlesRead.includes(art.id);
+            return `
+            <article onclick="openArticleModal('${art.id}')" class="cursor-pointer bg-white hover:border-biru rounded-3xl overflow-hidden shadow-card border border-tosca/10 transition group">
+              <div class="p-3 pb-0">
+                <div class="rounded-2xl overflow-hidden">
+                  ${art.illu()}
+                </div>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-biru-soft text-biru-dark">${art.category}</span>
+                    <span class="text-[11px] text-tosca/65 font-semibold">🕒 ${art.readTime}</span>
+                  </div>
+                  ${isRead ? '<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Dibaca</span>' : ''}
+                </div>
+                <h2 class="font-serif text-xl font-bold text-tosca leading-snug group-hover:text-oranye transition">${art.title}</h2>
+                <p class="text-xs text-tosca/75 mt-1.5 leading-relaxed">${art.summary}</p>
+                <div class="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-oranye">
+                  <span>Baca selengkapnya</span>
+                  <span>→</span>
+                </div>
+              </div>
+            </article>`;
+          }).join('')}
+        </div>
+      </section>`;
+    }
+
+    function openArticleModal(articleId) {
+      const art = ARTICLES.find((a) => a.id === articleId);
+      if (!art) return;
+
+      if (!state.stats.articlesRead.includes(articleId)) {
+        state.stats.articlesRead.push(articleId);
+        saveState();
+        showToast('Lencana Duta Anti-Bullying terbuka!');
+      }
+
+      document.getElementById('modalArticleCategory').textContent = art.category;
+      document.getElementById('modalArticleReadTime').textContent = art.readTime;
+      document.getElementById('modalArticleIllu').innerHTML = art.illu();
+      document.getElementById('modalArticleTitle').textContent = art.title;
+      document.getElementById('modalArticleBody').innerHTML = art.paragraphs.map((p) => `<p>${p}</p>`).join('');
+      document.getElementById('modalArticleTips').innerHTML = art.tips.map((t) => `<li>${t}</li>`).join('');
+      document.getElementById('articleModal').classList.remove('hidden');
+    }
+
+    function closeArticleModal() {
+      document.getElementById('articleModal').classList.add('hidden');
+      if (state.currentPage === 'education') {
+        render();
+      }
+    }
+
+    // ==========================================
+    // 7. PAGE 4: FORMULIR CURHAT & KONFIRMASI
+    // ==========================================
+    let curhatFormState = {
+      isAnonymous: false,
+      senderName: '',
+      jenjang: 'X',
+      rombel: 'X6',
+      target: 'Teman Sebaya',
+      message: '',
+      submittedCode: null
+    };
+
+    function getRombelOptions(jenjang) {
+      return ['1', '2', '3', '4', '5', '6'].map((n) => `${jenjang}${n}`);
+    }
+
+    function renderCurhatPage() {
+      const defaultUser = state.currentUser ? state.currentUser.username : '';
+      const displayName = curhatFormState.isAnonymous
+        ? 'Anonim'
+        : (curhatFormState.senderName || defaultUser);
+
+      if (curhatFormState.submittedCode) {
+        return `
+        <section class="page-enter space-y-4">
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-tosca/10 text-center space-y-4">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 text-3xl flex items-center justify-center mx-auto">
+              ✓
+            </div>
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-biru-dark bg-biru-soft px-3 py-1 rounded-full">
+                Terkirim dengan Aman
+              </span>
+              <h1 class="font-serif text-2xl font-bold text-tosca mt-2">Ceritamu sudah diterima</h1>
+              <p class="text-xs text-tosca/75 mt-1 leading-relaxed">
+                Terima kasih sudah berani menyuarakan isi hatimu. Simpan Kode Curhat di bawah ini untuk membaca balasan atau melacak status ceritamu.
+              </p>
+            </div>
+
+            <div class="bg-gading border-2 border-dashed border-tosca/30 rounded-2xl p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-tosca/65">Kode Curhat Unikmu</p>
+              <div class="flex items-center justify-center gap-2.5 mt-1.5">
+                <span id="generatedCodeText" class="text-xl font-extrabold tracking-wider text-tosca">${curhatFormState.submittedCode}</span>
+                <button type="button" onclick="copyCurhatCode('${curhatFormState.submittedCode}')" class="px-3 py-1.5 rounded-xl bg-biru text-white text-xs font-bold hover:bg-biru-dark transition">
+                  Salin Kode
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+              <button type="button" onclick="resetCurhatForm()" class="w-full py-3.5 rounded-2xl bg-oranye hover:bg-oranye-dark text-white font-extrabold text-sm shadow-float transition">
+                Kirim Curhat Lain
+              </button>
+              <button type="button" onclick="resetCurhatForm(); navigateTo('home');" class="w-full py-3 rounded-2xl bg-tosca-soft hover:bg-tosca/15 text-tosca font-bold text-sm transition">
+                Kembali ke Beranda
+              </button>
+            </div>
+          </div>
+        </section>`;
+      }
+
+      const rombels = getRombelOptions(curhatFormState.jenjang);
+      if (!rombels.includes(curhatFormState.rombel)) {
+        curhatFormState.rombel = rombels[0];
+      }
+
+      return `
+      <section class="page-enter space-y-4">
+        <div class="bg-tosca text-white rounded-3xl p-5 shadow-soft">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-biru mb-1">Formulir Ruang Aman</p>
+          <h1 class="font-serif text-2xl font-bold leading-snug">Ceritakan apa yang sedang kamu rasakan</h1>
+          <p class="text-xs text-white/80 mt-1">Setiap laporan dan curhatan ditangani dengan empati dan kerahasiaan.</p>
+        </div>
+
+        <form onsubmit="handleCurhatSubmit(event)" class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-tosca/10 space-y-4">
+          <!-- Anonymous Switch -->
+          <div class="flex items-center justify-between gap-3 bg-gading p-3.5 rounded-2xl border border-tosca/10">
+            <div>
+              <p class="font-bold text-sm text-tosca">Mode Anonim</p>
+              <p class="text-[11px] text-tosca/70">Jika aktif, namamu otomatis dikunci menjadi "Anonim"</p>
+            </div>
+            <button type="button" role="switch" aria-checked="${curhatFormState.isAnonymous}" onclick="toggleAnonymousMode()" class="w-13 h-7 w-14 rounded-full p-1 transition ${curhatFormState.isAnonymous ? 'bg-oranye' : 'bg-slate-300'}">
+              <span class="block w-5 h-5 rounded-full bg-white shadow transition-transform ${curhatFormState.isAnonymous ? 'translate-x-7' : 'translate-x-0'}"></span>
+            </button>
+          </div>
+
+          <!-- Name / Alias Input -->
+          <div>
+            <label class="block text-xs font-bold text-tosca mb-1.5">Nama / Nama Samaran</label>
+            <input id="curhatNameInput" type="text" value="${escapeAttr(displayName)}" ${curhatFormState.isAnonymous ? 'disabled' : ''} oninput="curhatFormState.senderName = this.value" placeholder="Nama atau nama samaranmu" class="w-full px-4 py-3 rounded-2xl border text-sm font-semibold transition ${curhatFormState.isAnonymous ? 'bg-slate-100 text-slate-500 border-slate-200 cursor-not-allowed' : 'bg-gading text-tosca border-tosca/20 focus:outline-none focus:border-biru'}" />
+          </div>
+
+          <!-- Cascading Class Dropdown -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-tosca mb-1.5">Tingkat Kelas</label>
+              <select id="jenjangSelect" onchange="handleJenjangChange(this.value)" class="w-full px-3.5 py-3 rounded-2xl bg-gading border border-tosca/20 text-sm font-bold text-tosca focus:outline-none focus:border-biru">
+                ${['X', 'XI', 'XII'].map((j) => `<option value="${j}" ${curhatFormState.jenjang === j ? 'selected' : ''}>Kelas ${j}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-tosca mb-1.5">Rombel / Sub-Kelas</label>
+              <select id="rombelSelect" onchange="curhatFormState.rombel = this.value" class="w-full px-3.5 py-3 rounded-2xl bg-gading border border-tosca/20 text-sm font-bold text-tosca focus:outline-none focus:border-biru">
+                ${rombels.map((r) => `<option value="${r}" ${curhatFormState.rombel === r ? 'selected' : ''}>${r}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <!-- Target Recipient -->
+          <div>
+            <label class="block text-xs font-bold text-tosca mb-1.5">Tujuan Curhat / Pendampingan</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="selectCurhatTarget('Teman Sebaya')" class="p-3 rounded-2xl border text-left transition ${curhatFormState.target === 'Teman Sebaya' ? 'bg-biru-soft border-biru text-tosca' : 'bg-gading border-tosca/15 text-tosca/75'}">
+                <p class="font-extrabold text-xs">🤝 Teman Sebaya</p>
+                <p class="text-[11px] opacity-80 mt-0.5">Obrolan empatik sesama siswa</p>
+              </button>
+              <button type="button" onclick="selectCurhatTarget('Guru BK')" class="p-3 rounded-2xl border text-left transition ${curhatFormState.target === 'Guru BK' ? 'bg-tosca-soft border-tosca text-tosca' : 'bg-gading border-tosca/15 text-tosca/75'}">
+                <p class="font-extrabold text-xs">🎓 Guru BK</p>
+                <p class="text-[11px] opacity-80 mt-0.5">Konseling & tindak lanjut sekolah</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Message Textarea -->
+          <div>
+            <label class="block text-xs font-bold text-tosca mb-1.5">Pesan Curhat / Laporan</label>
+            <textarea id="curhatMessageInput" rows="4" required oninput="curhatFormState.message = this.value" placeholder="Tuliskan ceritamu di sini dengan nyaman. Kamu boleh bercerita soal stres belajar, rasa tidak nyaman, perundungan, atau hal pribadi lainnya..." class="w-full px-4 py-3 rounded-2xl bg-gading border border-tosca/20 text-sm text-tosca leading-relaxed focus:outline-none focus:border-biru">${escapeHtml(curhatFormState.message)}</textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-4 rounded-2xl bg-oranye hover:bg-oranye-dark text-white font-extrabold text-sm shadow-float transition">
+            Kirim Curhat
+          </button>
+        </form>
+      </section>`;
+    }
+
+    function toggleAnonymousMode() {
+      curhatFormState.isAnonymous = !curhatFormState.isAnonymous;
+      if (!curhatFormState.isAnonymous && !curhatFormState.senderName && state.currentUser) {
+        curhatFormState.senderName = state.currentUser.username;
+      }
+      render();
+    }
+
+    function handleJenjangChange(val) {
+      curhatFormState.jenjang = val;
+      curhatFormState.rombel = `${val}1`;
+      render();
+    }
+
+    function selectCurhatTarget(target) {
+      curhatFormState.target = target;
+      render();
+    }
+
+    function handleCurhatSubmit(e) {
+      e.preventDefault();
+      const message = document.getElementById('curhatMessageInput').value.trim();
+      if (!message) return;
+
+      const sender = curhatFormState.isAnonymous
+        ? 'Anonim'
+        : (document.getElementById('curhatNameInput').value.trim() || state.currentUser.username);
+
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const code = `CURHAT-${randomNum}`;
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+      const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+      const newEntry = {
+        code,
+        sender,
+        isAnonymous: curhatFormState.isAnonymous,
+        jenjang: curhatFormState.jenjang,
+        rombel: curhatFormState.rombel,
+        target: curhatFormState.target,
+        message,
+        createdAt: `${dateStr} • ${timeStr}`,
+        status: curhatFormState.target === 'Guru BK' ? 'Diterima Tim Guru BK' : 'Menunggu Balasan Teman Sebaya',
+        reply: curhatFormState.target === 'Guru BK'
+          ? 'Pesanmu sudah masuk ke antrean ruang aman Guru BK. Kami menghargai kejujuranmu dan siap mendampingi langkah selanjutnya.'
+          : 'Terima kasih sudah berbagi! Konselor teman sebaya siap mendengarkan ceritamu tanpa menghakimi.'
+      };
+
+      state.curhats.unshift(newEntry);
+      state.stats.curhatCount += 1;
+      state.stats.streakDays += 1;
+      curhatFormState.submittedCode = code;
+      curhatFormState.message = '';
+      saveState();
+      showToast(`Curhatan terkirim! Kode: ${code}`);
+      render();
+    }
+
+    function resetCurhatForm() {
+      curhatFormState.submittedCode = null;
+      curhatFormState.message = '';
+      render();
+    }
+
+    function copyCurhatCode(code) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      showToast(`Kode ${code} disalin!`);
+    }
+
+    // ==========================================
+    // 8. PAGE 5: PROFIL, BADGES & TRACKING KODE
+    // ==========================================
+    let trackedCurhatResult = null;
+    let trackedNotFound = false;
+
+    function renderProfilePage() {
+      const username = state.currentUser ? state.currentUser.username : 'Sobat';
+      const unlockedCare = state.stats.curhatCount >= 1 || Boolean(state.currentUser);
+      const unlockedAntiBullying = state.stats.articlesRead.length >= 1 || state.stats.chatCount >= 2;
+      const unlockedCount = (unlockedCare ? 1 : 0) + (unlockedAntiBullying ? 1 : 0);
+
+      return `
+      <section class="page-enter space-y-4">
+        <!-- Profile Header Card -->
+        <div class="bg-tosca text-white rounded-3xl p-5 shadow-soft">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-biru mb-1">Profil & Pencapaian</p>
+          <h1 class="font-serif text-2xl font-bold leading-snug">Halo, ${escapeHtml(username)}! Sobat Curhatin</h1>
+          <p class="text-xs text-white/80 mt-1">
+            Terima kasih sudah merawat dirimu. Setiap langkah kecil yang kamu ambil sangat berarti.
+          </p>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold bg-white/15 px-3 py-1 rounded-full">
+              ${unlockedCount}/2 lencana terbuka
+            </span>
+            <button type="button" onclick="simulateStreakPlusOne()" class="text-xs font-bold bg-oranye hover:bg-oranye-dark text-white px-3 py-1 rounded-full transition">
+              + Simulasi Streak Hari Ini
+            </button>
+          </div>
+          <div class="mt-3 rounded-2xl overflow-hidden border border-white/15">
+            ${illuProfileMascot()}
+          </div>
+        </div>
+
+        <!-- Synchronized Activity Stats -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="bg-white rounded-2xl p-3.5 shadow-card border border-tosca/10 text-center">
+            <p class="text-2xl font-extrabold text-tosca">${state.stats.curhatCount}</p>
+            <p class="text-[11px] font-semibold text-tosca/70 mt-0.5 leading-tight">Sesi Curhat Terkirim</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 shadow-card border border-tosca/10 text-center">
+            <p class="text-2xl font-extrabold text-biru-dark">${state.stats.chatCount}</p>
+            <p class="text-[11px] font-semibold text-tosca/70 mt-0.5 leading-tight">Obrolan Teman Sebaya</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3.5 shadow-card border border-tosca/10 text-center">
+            <p class="text-2xl font-extrabold text-oranye">${state.stats.streakDays}</p>
+            <p class="text-[11px] font-semibold text-tosca/70 mt-0.5 leading-tight">Hari Streak Aktif</p>
+          </div>
+        </div>
+
+        <!-- Badges Section -->
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-tosca/10 space-y-3">
+          <h2 class="font-serif text-xl font-bold text-tosca">Lencana Pencapaian</h2>
+
+          <div class="grid grid-cols-1 gap-2.5">
+            <div class="p-3.5 rounded-2xl border flex items-center justify-between gap-3 ${unlockedCare ? 'bg-biru-soft/60 border-biru/40' : 'bg-slate-50 border-slate-200 opacity-65'}">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl ${unlockedCare ? 'bg-biru text-white' : 'bg-slate-200 text-slate-500'}">
+                  🌱
+                </div>
+                <div>
+                  <p class="font-extrabold text-sm text-tosca">Mulai Peduli</p>
+                  <p class="text-[11px] text-tosca/75">Terbuka saat membuat akun atau mengirim curhatan</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full ${unlockedCare ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                ${unlockedCare ? 'Terbuka' : 'Terkunci'}
+              </span>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border flex items-center justify-between gap-3 ${unlockedAntiBullying ? 'bg-oranye-soft/60 border-oranye/40' : 'bg-slate-50 border-slate-200 opacity-65'}">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-xl ${unlockedAntiBullying ? 'bg-oranye text-white' : 'bg-slate-200 text-slate-500'}">
+                  🛡️
+                </div>
+                <div>
+                  <p class="font-extrabold text-sm text-tosca">Duta Anti-Bullying</p>
+                  <p class="text-[11px] text-tosca/75">Terbuka saat membaca artikel edukasi atau aktif berinteraksi</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full ${unlockedAntiBullying ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                ${unlockedAntiBullying ? 'Terbuka' : 'Terkunci'}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tracking Kode Curhat Section -->
+        <div class="bg-white rounded-3xl p-4 shadow-card border border-tosca/10 space-y-3">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-tosca">Buka & Baca Curhatan</h2>
+            <p class="text-xs text-tosca/75 mt-0.5">Masukkan Kode Curhat milikmu atau coba kode contoh:</p>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" onclick="fillAndTrackCode('CURHAT-1001')" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-biru-soft text-biru-dark hover:bg-biru hover:text-white transition">
+                CURHAT-1001
+              </button>
+              <button type="button" onclick="fillAndTrackCode('CURHAT-1002')" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-tosca-soft text-tosca hover:bg-tosca hover:text-white transition">
+                CURHAT-1002
+              </button>
+              ${state.curhats.filter((c) => !['CURHAT-1001', 'CURHAT-1002'].includes(c.code)).slice(0, 2).map((c) => `
+                <button type="button" onclick="fillAndTrackCode('${c.code}')" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-oranye-soft text-oranye-dark hover:bg-oranye hover:text-white transition">
+                  ${c.code}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <form onsubmit="handleTrackSubmit(event)" class="flex gap-2">
+            <input id="trackCodeInput" type="text" placeholder="Contoh: CURHAT-1001" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-gading border border-tosca/20 text-sm font-bold uppercase text-tosca focus:outline-none focus:border-biru" />
+            <button type="submit" class="px-4 py-2.5 rounded-2xl bg-tosca hover:bg-tosca-dark text-white font-bold text-xs sm:text-sm shrink-0 transition">
+              Buka Curhatan
+            </button>
+          </form>
+
+          ${trackedNotFound ? `
+            <div class="p-3.5 rounded-2xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700">
+              Kode Curhat tidak ditemukan. Periksa kembali penulisannya atau coba kode contoh CURHAT-1001.
+            </div>
+          ` : ''}
+
+          ${trackedCurhatResult ? `
+            <div class="p-4 rounded-2xl bg-gading border border-tosca/15 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-tosca text-white">${escapeHtml(trackedCurhatResult.code)}</span>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-biru-soft text-biru-dark">${escapeHtml(trackedCurhatResult.status)}</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+                <div>
+                  <span class="text-tosca/60 block text-[10px] font-bold uppercase">Pengirim</span>
+                  <span class="font-bold text-tosca">${escapeHtml(trackedCurhatResult.sender)}</span>
+                </div>
+                <div>
+                  <span class="text-tosca/60 block text-[10px] font-bold uppercase">Kelas & Tujuan</span>
+                  <span class="font-bold text-tosca">${escapeHtml(trackedCurhatResult.rombel)} • ${escapeHtml(trackedCurhatResult.target)}</span>
+                </div>
+              </div>
+              <div class="text-xs">
+                <span class="text-tosca/60 block text-[10px] font-bold uppercase mb-0.5">Isi Pesan</span>
+                <p class="text-tosca bg-white p-3 rounded-xl border border-tosca/10 leading-relaxed">${escapeHtml(trackedCurhatResult.message)}</p>
+              </div>
+              <div class="text-xs bg-oranye-soft/70 border border-oranye/25 p-3 rounded-xl">
+                <span class="text-[10px] font-extrabold uppercase text-oranye-dark block mb-0.5">Balasan & Pendampingan</span>
+                <p class="text-tosca font-medium leading-relaxed">${escapeHtml(trackedCurhatResult.reply)}</p>
+              </div>
+              <p class="text-[11px] text-tosca/60">Dikirim: ${escapeHtml(trackedCurhatResult.createdAt)}</p>
+            </div>
+          ` : ''}
+        </div>
+      </section>`;
+    }
+
+    function simulateStreakPlusOne() {
+      state.stats.streakDays += 1;
+      saveState();
+      showToast('Streak aktif bertambah +1 hari!');
+      render();
+    }
+
+    function fillAndTrackCode(code) {
+      document.getElementById('trackCodeInput').value = code;
+      lookupCurhatCode(code);
+    }
+
+    function handleTrackSubmit(e) {
+      e.preventDefault();
+      const code = document.getElementById('trackCodeInput').value.trim();
+      lookupCurhatCode(code);
+    }
+
+    function lookupCurhatCode(rawCode) {
+      const normalized = rawCode.trim().toUpperCase();
+      const found = state.curhats.find((item) => item.code.toUpperCase() === normalized);
+      if (found) {
+        trackedCurhatResult = found;
+        trackedNotFound = false;
+      } else {
+        trackedCurhatResult = null;
+        trackedNotFound = true;
+      }
+      render();
+    }
+
+    // ==========================================
+    // 9. LIVE CHAT TEMAN CURHAT SIMULATION
+    // ==========================================
+    function openChatModal(open) {
+      const modal = document.getElementById('chatModal');
+      if (open) {
+        renderChatMessages();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function renderChatMessages() {
+      const container = document.getElementById('chatMessages');
+      container.innerHTML = state.chatHistory.map((m) => {
+        const isUser = m.sender === 'user';
+        return `
+        <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed shadow-sm ${isUser ? 'bg-oranye text-white rounded-br-sm font-medium' : 'bg-white text-tosca border border-tosca/10 rounded-bl-sm'}">
+            ${escapeHtml(m.text)}
+          </div>
+        </div>`;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function generateEmpathicReply(userText) {
+      const lower = userText.toLowerCase();
+      if (lower.includes('stres') || lower.includes('tugas') || lower.includes('ujian')) {
+        return 'Wajar banget kalau kepala terasa penuh pas tugas dan ujian numpuk. Coba tarik napas pelan 4 detik, tahan 4 detik, buang 4 detik. Kamu bisa selesaikan satu langkah kecil dulu—mau cerita bagian mana yang paling bikin berat?';
+      }
+      if (lower.includes('bully') || lower.includes('teman') || lower.includes('kelas') || lower.includes('ejek')) {
+        return 'Aku ikut ngerasain nggak nyamannya kalau suasana di sekitar terasa kurang bersahabat. Perasaanmu valid dan kamu nggak berhak diperlakukan buruk. Kalau perlu tindak lanjut yang lebih aman, kamu juga bisa kirim laporan lewat formulir ke Guru BK.';
+      }
+      return 'Makasih ya sudah mau berbagi cerita di sini. Kamu nggak harus buru-buru nyelesain semuanya sendiri. Pelan-pelan aja—aku siap dengerin apa yang lagi kamu rasain.';
+    }
+
+    function appendChatMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      state.chatHistory.push({ sender: 'user', text: clean });
+      state.chatHistory.push({ sender: 'bot', text: generateEmpathicReply(clean) });
+      state.stats.chatCount += 1;
+      saveState();
+      renderChatMessages();
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      appendChatMessage(input.value);
+      input.value = '';
+    }
+
+    function sendQuickPrompt(promptText) {
+      appendChatMessage(promptText);
+    }
+
+    // ==========================================
+    // 10. HELPERS & MASTER RENDER
+    // ==========================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    function render() {
+      syncChrome();
+      const main = document.getElementById('mainView');
+
+      if (!state.currentUser || state.currentPage === 'auth') {
+        main.innerHTML = renderAuthPage();
+        return;
+      }
+
+      switch (state.currentPage) {
+        case 'education':
+          main.innerHTML = renderEducationPage();
+          break;
+        case 'curhat':
+          main.innerHTML = renderCurhatPage();
+          break;
+        case 'profile':
+          main.innerHTML = renderProfilePage();
+          break;
+        case 'home':
+        default:
+          main.innerHTML = renderHomePage();
+          break;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
